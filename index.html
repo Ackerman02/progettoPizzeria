@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pizzeria da Napoli — Tradizionalmente Moderna. Pizza napoletana autentica dal 1923 in Via dei Tribunali, Napoli.">
+  <meta name="keywords" content="pizzeria napoli, pizza napoletana, via dei tribunali, dal 1923, prenota tavolo">
+  <meta property="og:title" content="Pizzeria da Napoli — Dal 1923">
+  <meta property="og:description" content="Tradizionalmente Moderna. La pizza napoletana autentica dal 1923.">
+  <title>Pizzeria da Napoli — Dal 1923</title>
+
+  <!-- Preconnect Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Fogli di stile -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+
+  <!-- ══════════════ LOADER ══════════════ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-pizza">
+      <div class="loader-ring"></div>
+      <div class="loader-inner">
+        <span class="loader-year">Dal 1923</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cursore personalizzato (nascosto su touch) -->
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ══════════════ NAVIGAZIONE ══════════════ -->
+  <nav id="nav" role="navigation" aria-label="Navigazione principale">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" aria-label="Pizzeria da Napoli — torna all'inizio">
+        <span class="logo-text">PdN</span>
+        <span class="logo-year">1923</span>
+      </a>
+
+      <button class="hamburger" id="hamburger"
+              aria-label="Apri menu di navigazione"
+              aria-expanded="false"
+              aria-controls="nav-overlay">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#menu">Menù</a></li>
+        <li><a href="#prenota">Prenota</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Overlay menu mobile -->
+  <div id="nav-overlay" class="nav-overlay"
+       aria-hidden="true" role="dialog" aria-label="Menu di navigazione">
+    <button class="overlay-close" id="overlay-close" aria-label="Chiudi menu">&#10005;</button>
+    <ul class="overlay-links" role="list">
+      <li><a href="#menu">Menù</a></li>
+      <li><a href="#prenota">Prenota</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+    <div class="overlay-info">
+      <p class="overlay-motto">Tradizionalmente Moderna</p>
+      <p class="overlay-address">Via dei Tribunali 47, Napoli</p>
+    </div>
+  </div>
+
+  <!-- ══════════════ MAIN ══════════════ -->
+  <main>
+
+    <!-- ── HERO ── -->
+    <section id="hero" class="hero" aria-label="Presentazione della pizzeria">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Napoli &middot; Via dei Tribunali 47</p>
+        <h1 class="hero-title" aria-label="Pizzeria da Napoli">Pizzeria da Napoli</h1>
+        <p class="hero-motto">Tradizionalmente Moderna</p>
+        <p class="hero-location">Napoli, dal 1923</p>
+        <a href="#prenota" class="cta-button">
+          <span>Prenota il tuo tavolo</span>
+        </a>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+               width="18" height="18">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MENÙ ── -->
+    <section id="menu" class="menu-section" aria-label="Il nostro menù">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow">La nostra proposta</p>
+          <h2 class="section-title">Il Menù</h2>
+          <p class="section-subtitle">Ingredienti selezionati, impasto a lenta lievitazione 48h, forno a legna Stefano Ferrara.</p>
+        </header>
+
+        <!-- Filtri categoria -->
+        <div class="menu-filters" role="tablist" aria-label="Filtra per categoria" data-reveal>
+          <button class="filter-btn active" role="tab" aria-selected="true"  data-category="pizze-classiche">Pizze Classiche</button>
+          <button class="filter-btn"        role="tab" aria-selected="false" data-category="pizze-speciali">Pizze Speciali</button>
+          <button class="filter-btn"        role="tab" aria-selected="false" data-category="fritti">Fritti</button>
+          <button class="filter-btn"        role="tab" aria-selected="false" data-category="dolci">Dolci</button>
+          <button class="filter-btn"        role="tab" aria-selected="false" data-category="bevande">Bevande</button>
+        </div>
+
+        <!-- Griglia carte -->
+        <div id="menu-grid" class="menu-grid" role="tabpanel" aria-live="polite">
+          <!-- Popolato dinamicamente da js/menu.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PRENOTAZIONE ── -->
+    <section id="prenota" class="booking-section" aria-label="Prenota un tavolo">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <p class="section-eyebrow">Riserva il tuo posto</p>
+          <h2 class="section-title">Prenota un Tavolo</h2>
+          <p class="section-subtitle">Capienza massima 60 posti. Seleziona data e orario disponibile.</p>
+        </header>
+
+        <div class="booking-wrapper" data-reveal>
+          <form id="booking-form" class="booking-form" novalidate
+                aria-label="Modulo di prenotazione tavolo">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nome">Nome <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="nome" name="nome"
+                       placeholder="Mario" required autocomplete="given-name">
+                <span class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="cognome">Cognome <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="cognome" name="cognome"
+                       placeholder="Esposito" required autocomplete="family-name">
+                <span class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="telefono">Telefono <span class="required" aria-hidden="true">*</span></label>
+                <input type="tel" id="telefono" name="telefono"
+                       placeholder="+39 081 000 0000" required autocomplete="tel">
+                <span class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email"
+                       placeholder="mario@esempio.it" required autocomplete="email">
+                <span class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="data">Data <span class="required" aria-hidden="true">*</span></label>
+                <input type="date" id="data" name="data" required>
+                <span class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="persone">Numero di persone <span class="required" aria-hidden="true">*</span></label>
+                <select id="persone" name="persone" required>
+                  <option value="">Seleziona</option>
+                  <option value="1">1 persona</option>
+                  <option value="2">2 persone</option>
+                  <option value="3">3 persone</option>
+                  <option value="4">4 persone</option>
+                  <option value="5">5 persone</option>
+                  <option value="6">6 persone</option>
+                  <option value="7">7 persone</option>
+                  <option value="8">8 persone</option>
+                  <option value="9">9 persone</option>
+                  <option value="10">10 persone</option>
+                </select>
+                <span class="field-error" role="alert" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <!-- Selezione orario (popolata da booking.js al cambio data) -->
+            <div class="form-group full-width">
+              <label>Orario <span class="required" aria-hidden="true">*</span></label>
+              <div id="slot-grid" class="slot-grid" aria-label="Orari disponibili">
+                <p class="slot-placeholder">Seleziona prima una data per vedere gli orari disponibili.</p>
+              </div>
+              <input type="hidden" id="ora" name="ora" required>
+              <span class="field-error slot-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="note">Note (opzionale)</label>
+              <textarea id="note" name="note" rows="3"
+                placeholder="Allergie, occasioni speciali, richieste particolari..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+              <span>Conferma Prenotazione</span>
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer id="contatti" class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <p class="footer-logo">PdN 1923</p>
+          <p class="footer-motto">Tradizionalmente Moderna</p>
+          <p class="footer-desc">Pizza napoletana autentica, dal cuore di Napoli al tuo tavolo dal 1923.</p>
+        </div>
+
+        <div class="footer-info">
+          <h3>Dove siamo</h3>
+          <address>
+            Via dei Tribunali 47<br>
+            80138 Napoli (NA)
+          </address>
+          <p class="footer-contacts">
+            <a href="tel:+390810000000">+39 081 000 0000</a><br>
+            <a href="mailto:info@pizzeriadanapoli.it">info@pizzeriadanapoli.it</a>
+          </p>
+        </div>
+
+        <div class="footer-hours">
+          <h3>Orari</h3>
+          <dl class="hours-list">
+            <div class="hours-row">
+              <dt>Lun – Ven</dt>
+              <dd>12:00–14:30 &middot; 19:30–23:00</dd>
+            </div>
+            <div class="hours-row">
+              <dt>Sabato</dt>
+              <dd>12:00–15:00 &middot; 19:00–23:30</dd>
+            </div>
+            <div class="hours-row">
+              <dt>Domenica</dt>
+              <dd>12:00–15:00 &middot; 19:00–22:30</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="footer-social">
+          <h3>Seguici</h3>
+          <div class="social-links">
+            <!-- Instagram -->
+            <a href="#" aria-label="Seguici su Instagram" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                   width="22" height="22" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" aria-label="Seguici su Facebook" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                   width="22" height="22" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <!-- TripAdvisor (stella) -->
+            <a href="#" aria-label="Valutaci su TripAdvisor" class="social-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                   width="22" height="22" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </a>
+          </div>
+          <a href="#prenota" class="footer-cta">Prenota ora &rarr;</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>Pizzeria da Napoli &copy; 1923&ndash;2025 &middot; Via dei Tribunali 47, Napoli &middot; P.IVA 00000000000</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════ MODALE CONFERMA ══════════════ -->
+  <div id="modal-conferma" class="modal"
+       role="dialog" aria-modal="true"
+       aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-icon" aria-hidden="true">&#10003;</div>
+      <h2 id="modal-title">Prenotazione Confermata!</h2>
+      <p id="modal-body">Grazie per aver scelto Pizzeria da Napoli. Ti aspettiamo!</p>
+      <div class="modal-details" id="modal-details"></div>
+      <button class="modal-close-btn" id="modal-close">Perfetto!</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ PANNELLO ADMIN ══════════════ -->
+  <!-- Accessibile solo con ?admin=1 nell'URL -->
+  <div id="admin-panel" class="admin-panel" style="display:none" aria-hidden="true">
+    <div class="admin-header">
+      <h2>&#128274; Pannello Admin — Prenotazioni</h2>
+      <button id="admin-clear" class="admin-clear-btn">Svuota tutti i dati</button>
+    </div>
+    <div id="admin-table-container">
+      <!-- Popolato da booking.js -->
+    </div>
+  </div>
+
+  <!-- EmailJS SDK (CDN ufficiale) -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <!-- Script in ordine di dipendenza (no ES modules: compatibile con file://) -->
+  <script src="js/emailjs-handler.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
