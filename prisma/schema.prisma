@@ -1,0 +1,88 @@
+// ─────────────────────────────────────────────────────────────
+// Schema Prisma — Pizzeria da Napoli
+// PostgreSQL su Neon. Tutte le immagini sono salvate come base64/text.
+// ─────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Voce del menù (pizze, fritti, dolci, bevande)
+model Prodotto {
+  id          String   @id @default(cuid())
+  nome        String
+  categoria   String // "classiche" | "speciali" | "fritti" | "dolci" | "bevande"
+  descrizione String
+  ingredienti String
+  prezzo      Decimal  @db.Decimal(6, 2)
+  foto        String? // base64 (data URL)
+  mustTry     Boolean  @default(false)
+  ordine      Int      @default(0)
+  attivo      Boolean  @default(true)
+}
+
+// Prenotazione di un tavolo
+model Prenotazione {
+  id       String   @id @default(cuid())
+  nome     String
+  cognome  String
+  email    String
+  telefono String
+  data     String // YYYY-MM-DD
+  ora      String // HH:MM
+  persone  Int
+  note     String?
+  stato    String   @default("attesa") // attesa | confermata | rifiutata
+  creatoIl DateTime @default(now())
+
+  @@index([data])
+}
+
+// Slot orario bloccato manualmente dall'admin
+model SlotBloccato {
+  id     String  @id @default(cuid())
+  data   String
+  ora    String
+  motivo String?
+
+  @@unique([data, ora])
+}
+
+// Impostazioni generali della pizzeria (record singolo "generale")
+model Impostazioni {
+  id             String @id @default("generale")
+  nomePizzeria   String
+  motto          String
+  indirizzo      String
+  telefono       String
+  email          String
+  orarioPranzo   String
+  orarioCena     String
+  giornoChiusura String
+  postiTotali    Int    @default(60)
+}
+
+// Account amministratore (creato via seed, nessuna registrazione pubblica)
+model Admin {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String // hash bcrypt
+
+  sessioni Sessione[]
+}
+
+// Sessione di autenticazione custom (token in cookie HTTP-only)
+model Sessione {
+  id       String   @id @default(cuid())
+  adminId  String
+  token    String   @unique
+  scadenza DateTime
+  creataIl DateTime @default(now())
+
+  admin Admin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+}

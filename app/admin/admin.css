@@ -1,0 +1,546 @@
+/* ============================================================
+   CMS ADMIN — stile minimal, chiaro, font Inter (separato dal pubblico)
+   ============================================================ */
+.admin-app {
+  --bg: #f8f9fa;
+  --card: #ffffff;
+  --primario: #c8102e;
+  --testo: #1a1a1a;
+  --successo: #2e7d32;
+  --attenzione: #f57c00;
+  --bordo: #e3e6ea;
+  --muted: #6b7280;
+
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--testo);
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.admin-app *,
+.admin-app *::before,
+.admin-app *::after {
+  box-sizing: border-box;
+}
+
+.admin-app a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Layout: sidebar desktop / bottom-nav mobile ── */
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  display: none;
+  flex-direction: column;
+  width: 240px;
+  background: var(--card);
+  border-right: 1px solid var(--bordo);
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.admin-brand {
+  font-weight: 800;
+  font-size: 18px;
+  margin-bottom: 28px;
+  padding: 0 8px;
+  color: var(--primario);
+}
+.admin-navlink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  min-height: 48px;
+  color: var(--testo);
+  transition: background 0.15s, color 0.15s;
+}
+.admin-navlink:hover {
+  background: #f1f3f5;
+}
+.admin-navlink.active {
+  background: rgba(200, 16, 46, 0.08);
+  color: var(--primario);
+  font-weight: 600;
+}
+.admin-navlink .ico {
+  font-size: 20px;
+}
+.admin-logout {
+  margin-top: auto;
+  border: 1px solid var(--bordo);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.admin-main {
+  flex: 1;
+  padding: 24px 16px 96px;
+  max-width: 1100px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* Bottom nav mobile */
+.admin-bottomnav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: var(--card);
+  border-top: 1px solid var(--bordo);
+  z-index: 50;
+}
+.admin-bottomnav .admin-navlink {
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: 0;
+  font-size: 11px;
+  padding: 8px 4px;
+  justify-content: center;
+}
+.admin-bottomnav .admin-navlink.active {
+  background: transparent;
+}
+
+@media (min-width: 900px) {
+  .admin-sidebar {
+    display: flex;
+  }
+  .admin-bottomnav {
+    display: none;
+  }
+  .admin-main {
+    padding: 32px 40px;
+  }
+}
+
+/* ── Tipografia ── */
+.admin-app h1 {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.admin-app h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.admin-sub {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--bordo);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+/* Griglia statistiche dashboard */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+@media (min-width: 700px) {
+  .stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.stat-card .stat-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primario);
+}
+.stat-card .stat-label {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ── Bottoni ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: opacity 0.15s, background 0.15s;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primario {
+  background: var(--primario);
+  color: #fff;
+}
+.btn-primario:hover {
+  opacity: 0.9;
+}
+.btn-ghost {
+  background: var(--card);
+  border-color: var(--bordo);
+  color: var(--testo);
+}
+.btn-ghost:hover {
+  background: #f1f3f5;
+}
+.btn-successo {
+  background: var(--successo);
+  color: #fff;
+}
+.btn-pericolo {
+  background: #fff;
+  border-color: var(--primario);
+  color: var(--primario);
+}
+.btn-pericolo:hover {
+  background: var(--primario);
+  color: #fff;
+}
+.btn-sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+/* ── Form ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.field input,
+.field select,
+.field textarea {
+  font-family: inherit;
+  font-size: 16px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--bordo);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--testo);
+}
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid rgba(200, 16, 46, 0.3);
+  border-color: var(--primario);
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 600px) {
+  .field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.checkbox-row input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+}
+
+/* ── Tabs categoria ── */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--bordo);
+  background: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tab.active {
+  background: var(--primario);
+  color: #fff;
+  border-color: var(--primario);
+}
+
+/* ── Card prodotto (menù) ── */
+.prodotti-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.prodotto-card {
+  background: var(--card);
+  border: 1px solid var(--bordo);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.prodotto-foto {
+  height: 120px;
+  background: #f1f3f5 center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 32px;
+}
+.prodotto-body {
+  padding: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.prodotto-nome {
+  font-weight: 700;
+}
+.prodotto-prezzo {
+  color: var(--primario);
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(200, 16, 46, 0.1);
+  color: var(--primario);
+  width: fit-content;
+}
+.badge.muted {
+  background: #eef0f2;
+  color: var(--muted);
+}
+.prodotto-azioni {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* ── Lista prenotazioni ── */
+.pren-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pren-row {
+  background: var(--card);
+  border: 1px solid var(--bordo);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.pren-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pren-info strong {
+  font-size: 15px;
+}
+.pren-info .meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+.pren-azioni {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stato-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.stato-attesa {
+  background: rgba(245, 124, 0, 0.12);
+  color: var(--attenzione);
+}
+.stato-confermata {
+  background: rgba(46, 125, 50, 0.12);
+  color: var(--successo);
+}
+.stato-rifiutata {
+  background: rgba(200, 16, 46, 0.1);
+  color: var(--primario);
+}
+
+/* Occupazione slot */
+.slot-occ-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.slot-occ {
+  border: 1px solid var(--bordo);
+  border-radius: 12px;
+  padding: 12px;
+  background: #fff;
+  text-align: center;
+}
+.slot-occ.bloccato {
+  background: rgba(200, 16, 46, 0.05);
+  border-color: rgba(200, 16, 46, 0.3);
+}
+.slot-occ .ora {
+  font-weight: 800;
+  font-size: 18px;
+}
+.slot-occ .occ {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--successo);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  z-index: 200;
+  animation: toastIn 0.25s ease;
+}
+.toast.errore {
+  background: var(--primario);
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@media (min-width: 900px) {
+  .toast {
+    bottom: 24px;
+  }
+}
+
+/* ── Modale ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 150;
+}
+.modal-box {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-box h2 {
+  margin-bottom: 16px;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* ── Login ── */
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border: 1px solid var(--bordo);
+  border-radius: 16px;
+  padding: 32px 28px;
+}
+.login-card .admin-brand {
+  text-align: center;
+  margin-bottom: 8px;
+}
+.login-err {
+  color: var(--primario);
+  font-size: 14px;
+  margin-top: 6px;
+  min-height: 18px;
+}
+.empty {
+  color: var(--muted);
+  font-style: italic;
+  padding: 20px 0;
+}
+.filtri-stato {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
